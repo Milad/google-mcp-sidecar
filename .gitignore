@@ -1,0 +1,17 @@
+# IDE Configurations
+.vscode
+
+# 3rd-party dependencies
+node_modules/
+
+# Ignore environment variable files and configs
+.env
+.env.*
+config.json
+
+# Build output
+dist/
+state/
+
+# Codegraph generated files
+.codegraph/

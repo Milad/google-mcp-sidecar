@@ -1,0 +1,18 @@
+{
+  "listen_addr": "0.0.0.0:8080",
+  "oauth_callback_url": "http://127.0.0.1:8080/oauth/callback",
+  "gmail": {
+    "local_path": "/gmail/mcp",
+    "visibility_cutoff_date": "2026-06-01",
+    "allowed_recipients": ["*"]
+  },
+  "calendar": {
+    "local_path": "/calendar/mcp"
+  },
+  "oauth": {
+    "client_id": "${GOOGLE_OAUTH_CLIENT_ID}",
+    "client_secret": "${GOOGLE_OAUTH_CLIENT_SECRET}",
+    "token_dir": "./state/tokens",
+    "allowed_account_emails": ["owner@example.com"]
+  }
+}

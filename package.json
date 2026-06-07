@@ -1,0 +1,39 @@
+{
+  "name": "google-workspace-mcp-sidecar",
+  "version": "1.0.0",
+  "description": "Policy-enforcing MCP sidecar for Gmail and Google Calendar",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "knip": "knip",
+    "lint": "oxlint src test",
+    "fmt": "oxfmt src test",
+    "fmt:check": "oxfmt --check src test",
+    "validate": "npm run typecheck && npm run lint && npm run knip && npm run test && npm run fmt",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "google-auth-library": "10.6.2",
+    "googleapis": "173.0.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.12.4",
+    "knip": "6.14.2",
+    "oxfmt": "0.52.0",
+    "oxlint": "1.67.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.7"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
