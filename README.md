@@ -146,6 +146,20 @@ docker run -d \
 
 Follow the logs to get the authorization URL: `docker logs -f google-workspace-mcp-sidecar`.
 
+To select the runtime user, add `--user <uid>:<gid>` to `docker run`:
+
+```sh
+docker run -d \
+  --name google-workspace-mcp-sidecar \
+  --user 1000:1000 \
+  -e GOOGLE_OAUTH_CLIENT_ID=your-client-id \
+  -e GOOGLE_OAUTH_CLIENT_SECRET=your-client-secret \
+  -v $(pwd)/config.json:/app/config.json:ro \
+  -v $(pwd)/state:/state \
+  -p 8080:8080 \
+  google-workspace-mcp-sidecar:latest
+```
+
 ### Steady-state serving
 
 Once a token is present, start the sidecar:
@@ -171,6 +185,7 @@ services:
   google-workspace-mcp-sidecar:
     image: google-workspace-mcp-sidecar:latest
     restart: unless-stopped
+    user: "1000:1000"
     environment:
       GOOGLE_OAUTH_CLIENT_ID: "${GOOGLE_OAUTH_CLIENT_ID}"
       GOOGLE_OAUTH_CLIENT_SECRET: "${GOOGLE_OAUTH_CLIENT_SECRET}"

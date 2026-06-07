@@ -24,8 +24,9 @@ RUN npm ci --omit=dev && npm cache clean --force
 
 COPY --from=builder /app/dist ./dist
 
-# Default non-root user — operators can override with --user at run time
-RUN addgroup -S sidecar && adduser -S -G sidecar sidecar
+# Default non-root user. Operators can override it at deployment time with
+# docker run --user or compose user:.
+RUN addgroup -S sidecar && adduser -S -D -H -G sidecar sidecar
 USER sidecar
 
 ENV NODE_ENV=production
