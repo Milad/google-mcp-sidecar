@@ -56,6 +56,12 @@ export function startHttpServer(opts: HttpServerOptions): Promise<void> {
       const url = req.url ?? "/";
       const pathname = url.split("?")[0];
 
+      if (req.method === "GET" && pathname === "/health") {
+        res.writeHead(200, { "Content-Type": "text/plain" });
+        res.end("OK");
+        return;
+      }
+
       if (oauthCallback && pathname === oauthCallback.path) {
         oauthCallback.handle(req, res);
         return;

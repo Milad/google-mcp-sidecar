@@ -280,6 +280,25 @@ describe("HTTP server route dispatch", () => {
     expect(res.status).toBe(404);
   });
 
+  it("returns 200 for GET /health", async () => {
+    capturedHandler = null;
+    const config = makeConfig();
+    const { gmailServerFactory, calendarServerFactory } = makeServers(config);
+
+    await startHttpServer({
+      listenAddr: config.listenAddr,
+      gmailPath: config.gmail.localPath,
+      calendarPath: config.calendar.localPath,
+      gmailServerFactory,
+      calendarServerFactory,
+    });
+
+    const res = makeRes();
+    capturedHandler!(makeReq("/health"), res);
+    expect(res.status).toBe(200);
+    expect(res.body).toBe("OK");
+  });
+
   it("routes OAuth callback path to the provided handler", async () => {
     capturedHandler = null;
     const config = makeConfig();
